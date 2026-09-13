@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.9869166666666667,
+  "precision_macro": 0.9868657738699266,
+  "recall_macro": 0.9868952415269568,
+  "f1_macro": 0.9868594193697138,
+  "precision_weighted": 0.9869636456210409,
+  "recall_weighted": 0.9869166666666667,
+  "f1_weighted": 0.9869193284747242,
+  "auc_macro_ovr": 0.9998246634239951,
+  "inference_ms_per_sample": 0.10581313333386788,
+  "test_samples": 12000,
+  "train_samples": 38400,
+  "val_samples": 9600,
+  "trainable_params": 206922,
+  "best_epoch": 8,
+  "best_val_loss": 0.0409187436165909,
+  "epochs_configured": 20,
+  "train_seconds": 100.6125738620758
+}

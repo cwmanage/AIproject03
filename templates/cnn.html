@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作业2 卷积神经网络（CNN）· AIproject03</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-model="hw2">
+<header><div class="bar">
+  <h1>AIproject03 · 第 03+04 次课融合</h1>
+  <span class="spacer"></span>
+  <a class="navbtn" href="/?lang=zh">🧠 Titanic 深度学习</a>
+  <a class="navbtn" href="/ml?lang=zh">🧮 Titanic 机器学习</a>
+  <a class="navbtn" href="/mnist">✏️ 作业1 MLP</a>
+  <a class="navbtn active" href="/mnist-cnn">🔍 作业2 CNN</a>
+</div></header>
+
+<div class="wrap">
+
+  <!-- 模型卡 -->
+  <section class="card">
+    <h2>作业2 · 卷积神经网络（CNN）</h2>
+    <p class="sub">课件同款：两组 [Conv-ReLU-MaxPool] + 全连接头，28×28 → 16×14×14 → 32×7×7 → 1568 → 128 → 10，与 hw2_cnn/mnist_cnn.py 训练脚本结构完全一致</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">{{ "%.4f"|format(accuracy) }}</div><div class="k">测试集准确率</div></div>
+      <div class="kpi"><div class="v">{{ params }}</div><div class="k">可训练参数量</div></div>
+      <div class="kpi"><div class="v">{{ best_epoch }}</div><div class="k">验证最优轮次</div></div>
+      <div class="kpi"><div class="v">{{ best_val_loss }}</div><div class="k">最优验证损失</div></div>
+      <div class="kpi"><div class="v">{{ train_seconds }}s</div><div class="k">训练耗时</div></div>
+    </div>
+  </section>
+
+  <!-- 训练过程 -->
+  <section class="card">
+    <h2>训练过程</h2>
+    <p class="sub">数据划分与作业1完全一致（38400 / 9600 / 12000），只有模型不同，两份结果可直接对比</p>
+    {% if figures.curves %}<img class="fig" src="{{ figures.curves }}" alt="训练曲线">{% endif %}
+  </section>
+
+  <!-- 评估指标 -->
+  <section class="card">
+    <h2>评估指标数值（测试集 12000 张）</h2>
+    <p class="sub">与作业1 MLP 对比：CNN 参数更少（206,922 vs 235,146），准确率更高（0.9869 vs 0.9773），分错更少（157 vs 272）</p>
+    <div class="imgrow">
+      <table>
+        <tr><th>指标</th><th>数值</th></tr>
+        {% for k, v in detail_rows %}<tr><td>{{ k }}</td><td class="num">{{ v }}</td></tr>{% endfor %}
+      </table>
+      {% if figures.confusion %}<img src="{{ figures.confusion }}" alt="混淆矩阵" style="max-height:320px">{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>每个数字的分类指标</h2>
+    <table>
+      {% for row in per_class %}<tr>{% for cell in row %}{% if loop.index > 1 %}<td class="num">{{ cell }}</td>{% else %}<th>{{ cell }}</th>{% endif %}{% endfor %}</tr>{% endfor %}
+    </table>
+  </section>
+
+  {% if figures.errors %}
+  <section class="card">
+    <h2>错误样本分析</h2>
+    <p class="sub">测试集里被分错的图片（红字为 真实→预测）</p>
+    <img class="fig" src="{{ figures.errors }}" alt="错误样本">
+  </section>
+  {% endif %}
+
+  <!-- 手写画板 -->
+  <section class="card">
+    <h2>手写画板 · 实时预测</h2>
+    <p class="sub">同一块画板，换 CNN 模型识别。卷积保留二维结构、对笔画平移更鲁棒，通常比 MLP 识别更稳</p>
+    <div class="board-zone">
+      <canvas id="board" width="280" height="280"></canvas>
+      <div class="board-tools">
+        <div id="predHead">
+          <div id="predDigit">–</div>
+          <div id="predText">在左侧写一个数字（0~9）</div>
+        </div>
+        <div id="bars" class="bars"></div>
+        <div>
+          <button class="btn ghost" id="clearBtn">清除重写</button>
+        </div>
+        <div id="processedBox">
+          <canvas id="processedCanvas" width="28" height="28"></canvas>
+          <div class="cap">模型实际输入（预处理后）</div>
+        </div>
+        <div class="hint">支持鼠标与触屏；写大一点、居中一点，识别更准</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 测试集样本 -->
+  <section class="card">
+    <h2>测试集样本 · 真实 vs 预测</h2>
+    <p class="sub">每次随机抽 8 张测试集图片，右侧为 CNN 模型预测</p>
+    <div id="samples" class="samples"></div>
+    <div style="margin-top:14px"><button class="btn ghost" id="reloadSamples">换一批</button></div>
+  </section>
+
+  <footer>
+    AIproject03 · 数据划分：官方训练包 60000 张两刀 8:2（test 12000 / val 9600 / train 38400），
+    随机种子 42 · 权重与全部产物来自 <code>AIproject03_mnist</code> 独立训练，本 Web 只做推理
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

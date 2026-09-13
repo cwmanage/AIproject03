@@ -1,0 +1,26 @@
+# AIproject03 —— 第 03+04 次课作业 Web 融合版
+# 实测环境：Python 3.12.10 (Windows x64)，纯 CPU 推理，无需显卡
+#
+# 安装（start.py 会自动完成，手动方式如下）：
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 若 torch 下载缓慢，可改用官方 CPU 源单独安装：
+#   .venv\Scripts\python.exe -m pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cpu
+
+# --- 模型推理（与 AIproject03_mnist / AIproject02 训练环境锁定同版本） ---
+torch==2.14.0
+torchvision==0.29.0
+numpy==2.5.2
+scikit-learn==1.9.1
+pillow==12.3.0
+
+# --- Titanic 部分（同 AIproject02） ---
+pandas>=3.0.5
+joblib>=1.6.0
+matplotlib>=3.11.1
+
+# --- Web 服务（同 AIproject02） ---
+fastapi>=0.141.1
+uvicorn>=0.52.4
+jinja2>=3.1.6
